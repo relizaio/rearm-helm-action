@@ -75,6 +75,7 @@ The action supports the following inputs:
 - `path`: Path relative to the root of the repo (default is `.`).
 - `ci_metadata`: Metadata for CI run, optional, default: `GitHub`.
 - `rearm_component_id`: Component UUID for this repository if an org-wide key is used, optional.
+- `create_component_name`: Display name for the new component, optional. Only used with `create_component` when `rearm_component_id` is not set to a name. If empty, ReARM derives the name from the VCS URI. If `rearm_component_id` is a name, leave this empty: that name is used, and a different value is refused. Requires an organization-wide read-write API key.
 - `registry_type`: Type of registry, optional, default: `OCI`. Supported: `OCI`, `ECR`, `CHARTMUSEUM`.
 - `aws_region`: AWS region, required when `registry_type` is `ECR`.
 - `enable_sbom`: Generates SBOM and stores it along with the artifact, optional, default: `false`.
