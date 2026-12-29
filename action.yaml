@@ -136,6 +136,22 @@ inputs:
     required: false
     default: ''
     description: "Comma-separated list of branches to build on (e.g. 'main,develop'). If empty, all branches are built."
+  sync_custom_properties:
+    description: "Send this repository's GitHub custom property values to ReARM (true or false). Runs after the release initialization, on the default branch and on schedule runs; see Repository custom properties in the README."
+    required: false
+    default: 'false'
+  custom_properties_include:
+    description: "Send only the custom properties whose name matches one of these globs, one per line or comma-separated. Default: every property."
+    required: false
+    default: ''
+  sync_custom_properties_refs:
+    description: "Further refs on which the sync runs too, as globs on the full ref name (for example refs/tags/v*), one per line or comma-separated. Never applies to pull request events."
+    required: false
+    default: ''
+  sync_custom_properties_fatal:
+    description: "Fail the job when the sync fails (true or false). Default false: a failure is a warning and the job goes on."
+    required: false
+    default: 'false'
 runs:
   using: "composite"
   steps:
@@ -200,6 +216,10 @@ runs:
         perspective: ${{inputs.perspective}}
         allow_rebuild: ${{inputs.allow_rebuild}}
         enable_invisible_char_check: true
+        sync_custom_properties: ${{ inputs.sync_custom_properties }}
+        custom_properties_include: ${{ inputs.custom_properties_include }}
+        sync_custom_properties_refs: ${{ inputs.sync_custom_properties_refs }}
+        sync_custom_properties_fatal: ${{ inputs.sync_custom_properties_fatal }}
     - name: Instantiate Lifecycle as Rejected to handle possible build failure
       if: ${{ env.REARM_BRANCH_ALLOWED == 'true' }}
       shell: bash
